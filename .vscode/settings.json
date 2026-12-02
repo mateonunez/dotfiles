@@ -6,8 +6,8 @@
   "workbench.productIconTheme": "icons-carbon",
   "workbench.iconTheme": "file-icons",
   "workbench.fontAliasing": "antialiased",
-  "editor.fontFamily": "Hack",
-  "editor.fontLigatures": "'ss01', 'ss02', 'ss03', 'ss06', 'zero'",
+  "editor.fontFamily": "OpenMono",
+  "editor.fontLigatures": true,
 
   // Editor
   "editor.autoClosingQuotes": "never",
@@ -60,7 +60,7 @@
   "git.untrackedChanges": "separate",
   "terminal.integrated.cursorBlinking": true,
   "terminal.integrated.defaultProfile.windows": "Git Bash",
-  "terminal.integrated.fontWeight": "300",
+  "terminal.integrated.fontFamily": "OpenMono Nerd",
   "terminal.integrated.fontSize": 12,
   "terminal.integrated.persistentSessionReviveProcess": "never",
   "terminal.integrated.tabs.enabled": true,

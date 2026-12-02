@@ -106,6 +106,13 @@ $ ln -s ~/.somewhere/.tmux.conf.local ~/.tmux.conf.local
 
 > Please backup your `~/.tmux.conf` and `~/.tmux.conf.local` files before running the previous commands.
 
+## Terminal fonts
+
+Download `OpenMono` and `OpenMono Nerd` from the [OpenMono releases](https://github.com/anomalyco/openmono/releases).
+Install the Regular, Bold, Italic, and Bold Italic TTFs from both archives in Font Book or `~/Library/Fonts` on macOS.
+Ghostty and the VS Code integrated terminal use `OpenMono Nerd` for single-cell Powerline and Nerd Font glyphs. The VS Code editor uses `OpenMono` with ligatures enabled.
+In macOS Terminal, set the font to `OpenMono Nerd Regular` in **Settings → Profiles → Text** for your default profile.
+
 ## 📦 Ghostty
 
 The `mateonunez` theme carries the mateonunez.co palette into the terminal: `#0a0a0a` background, Tailwind grays for text, an amber cursor, so tmux's status line and the terminal read as one surface.
