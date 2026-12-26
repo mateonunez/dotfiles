@@ -25,13 +25,12 @@ local function configured_workspaces()
 
   local workspaces = {}
   for _, line in ipairs(lines) do
-    local name, count, directory = line:match("^([^\t]+)\t([^\t]+)\t(.+)$")
-    if name and directory then
+    local name, count = line:match("^([^\t]+)\t(%d+)\t.")
+    if name then
       table.insert(workspaces, {
         kind = "workspace",
         name = name,
         count = tonumber(count),
-        directory = directory,
       })
     end
   end
@@ -55,9 +54,8 @@ local function display_path(path)
 end
 
 local function workspace_names()
-  return vim.tbl_map(function(workspace)
-    return workspace.name
-  end, configured_workspaces())
+  local names = vim.fn.systemlist({ "gwm-workspace", "list", "--format", "names" })
+  return vim.v.shell_error == 0 and names or {}
 end
 
 local function select_workspace(workspace, prompt, callback)

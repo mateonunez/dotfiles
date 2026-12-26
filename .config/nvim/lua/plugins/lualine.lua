@@ -2,7 +2,7 @@
 local colors = {
   bg      = "#0a0a0a",
   surface = "#1c1c1c",
-  muted   = "#6b7280",
+  muted   = "#9ca3af",
   blue    = "#3080ff",
   amber   = "#f59e0b",
   red     = "#fb2c36",
@@ -10,32 +10,20 @@ local colors = {
   text    = "#e5e7eb",
 }
 
+local function mode(accent)
+  return {
+    a = { fg = colors.bg, bg = accent, gui = "bold" },
+    b = { fg = colors.text, bg = colors.surface },
+    c = { fg = colors.muted, bg = colors.bg },
+  }
+end
+
 local theme = {
-  normal = {
-    a = { fg = colors.bg,     bg = colors.amber,  gui = "bold" },
-    b = { fg = colors.text,   bg = colors.surface },
-    c = { fg = colors.muted,  bg = colors.bg },
-  },
-  insert = {
-    a = { fg = colors.bg,     bg = colors.blue,   gui = "bold" },
-    b = { fg = colors.text,   bg = colors.surface },
-    c = { fg = colors.muted,  bg = colors.bg },
-  },
-  visual = {
-    a = { fg = colors.bg,     bg = colors.red,    gui = "bold" },
-    b = { fg = colors.text,   bg = colors.surface },
-    c = { fg = colors.muted,  bg = colors.bg },
-  },
-  replace = {
-    a = { fg = colors.bg,     bg = colors.red,    gui = "bold" },
-    b = { fg = colors.text,   bg = colors.surface },
-    c = { fg = colors.muted,  bg = colors.bg },
-  },
-  command = {
-    a = { fg = colors.bg,     bg = colors.green,  gui = "bold" },
-    b = { fg = colors.text,   bg = colors.surface },
-    c = { fg = colors.muted,  bg = colors.bg },
-  },
+  normal = mode(colors.amber),
+  insert = mode(colors.blue),
+  visual = mode(colors.red),
+  replace = mode(colors.red),
+  command = mode(colors.green),
   inactive = {
     a = { fg = colors.muted,  bg = colors.bg },
     b = { fg = colors.muted,  bg = colors.bg },
@@ -65,7 +53,7 @@ return {
           { -- pitwall: agent lanes waiting on you (◆ asking, ✓ done), refreshed in the background
             function() return require("pitwall").status() end,
             cond  = function() return package.loaded.pitwall ~= nil end,
-            color = { fg = "#f59e0b" },
+            color = { fg = colors.amber },
           },
           {
             "diagnostics",

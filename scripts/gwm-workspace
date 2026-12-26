@@ -69,12 +69,11 @@ workspace_rows() {
 }
 
 resolve_workspace() {
-  local selector=$1 row id directory matches=0
+  local selector=$1 id directory matches=0
   WORKSPACE_ID=
   WORKSPACE_DIRECTORY=
 
-  while IFS= read -r row; do
-    IFS=$'\t' read -r id directory <<< "$row"
+  while IFS=$'\t' read -r id directory; do
     if [[ $selector == "$id" || $selector == "${id#*/}" ]]; then
       WORKSPACE_ID=$id
       WORKSPACE_DIRECTORY=$directory
@@ -99,9 +98,12 @@ list_workspaces() {
 
   [[ $format != table ]] || printf '%-42s %5s  %s\n' WORKSPACE REPOS DIRECTORY
   while IFS=$'\t' read -r id directory; do
+    if [[ $format == names ]]; then
+      printf '%s\n' "$id"
+      continue
+    fi
     count=$(repository_count "$directory")
     case $format in
-      names) printf '%s\n' "$id" ;;
       tsv) printf '%s\t%s\t%s\n' "$id" "$count" "$directory" ;;
       table) printf '%-42s %5s  %s\n' "$id" "$count" "$directory" ;;
     esac
@@ -146,7 +148,8 @@ add_repository() {
   repo=$(main_repository "$requested_repo") || die "not inside a Git repository: $requested_repo"
 
   while IFS= read -r -d '' existing; do
-    existing_target=$(cd "$(dirname "$existing")/$(readlink "$existing")" && pwd -P)
+    [[ -d $existing ]] || continue
+    existing_target=$(cd "$existing" && pwd -P)
     [[ $existing_target != "$repo" ]] || die "repository is already in $WORKSPACE_ID: $repo"
   done < <(find "$WORKSPACE_DIRECTORY" -mindepth 1 -maxdepth 1 -type l -print0)
 
@@ -161,6 +164,7 @@ add_repository() {
 remove_repository() {
   local selector=$1 repository_name=$2 link_path
   resolve_workspace "$selector"
+  [[ $repository_name != */* ]] || die "expected a repository name, not a path"
   link_path=$WORKSPACE_DIRECTORY/$repository_name
   [[ -L $link_path ]] || die "repository '$repository_name' is not in $WORKSPACE_ID"
   unlink "$link_path"
@@ -171,7 +175,7 @@ list_repositories() {
   local selector=$1 link target
   resolve_workspace "$selector"
   while IFS= read -r -d '' link; do
-    target=$(cd "$(dirname "$link")/$(readlink "$link")" && pwd -P)
+    target=$(cd "$link" && pwd -P) || die "cannot resolve repository: $link"
     printf '%s\t%s\n' "${link##*/}" "$target"
   done < <(find "$WORKSPACE_DIRECTORY" -mindepth 1 -maxdepth 1 -type l -print0 | sort -z)
 }

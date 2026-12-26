@@ -6,6 +6,16 @@
   "workbench.productIconTheme": "icons-carbon",
   "workbench.iconTheme": "file-icons",
   "workbench.fontAliasing": "antialiased",
+  "workbench.colorCustomizations": {
+    "[Vitesse Dark]": {
+      "editorCursor.foreground": "#f59e0b",
+      "terminalCursor.foreground": "#f59e0b",
+      "terminalCursor.background": "#0a0a0a",
+      "terminal.background": "#0a0a0a",
+      "terminal.foreground": "#e5e7eb",
+      "terminal.selectionBackground": "#262626"
+    }
+  },
   "editor.fontFamily": "OpenMono",
   "editor.fontLigatures": true,
 

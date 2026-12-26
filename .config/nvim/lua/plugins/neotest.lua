@@ -10,8 +10,6 @@ return {
       "nvim-neotest/neotest-python",
     },
     keys = {
-      -- <leader>r = run / test group ('r' is remapped r→s, so typed Space+p —
-      -- same pattern as the other remapped-key leader groups).
       { "<leader>rr", function() require("neotest").run.run() end,                    desc = "Test: run nearest" },
       { "<leader>rf", function() require("neotest").run.run(vim.fn.expand("%")) end,   desc = "Test: run file" },
       { "<leader>rl", function() require("neotest").run.run_last() end,                desc = "Test: run last" },

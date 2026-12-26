@@ -11,10 +11,9 @@ return {
     opts = {
       modes = {
         diagnostics = {
-          -- Colemak nav: global noremap handles n→j and e→k inside the Trouble window.
           keys = {
-            ["n"] = "next",   -- physical n → j via noremap → also bind n explicitly
-            ["e"] = "prev",   -- physical e → k via noremap → also bind e explicitly
+            ["n"] = "next",
+            ["e"] = "prev",
             ["q"] = "close",
             ["<esc>"] = "close",
           },

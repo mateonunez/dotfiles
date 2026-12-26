@@ -1,108 +1,48 @@
-# 📦 Neovim
+# Neovim on Colemak
 
-> Part of [mateonunez/dotfiles](../../README.md). This guide covers the Neovim setup: install, the Colemak key map, the full keybinding cheatsheet, and per-plugin notes.
+[Back to dotfiles](../../README.md) · [Install Neovim settings](../../README.md#editors) · [Window shortcuts](#windows-and-tabs) · [Plugin settings](lua/plugins/)
 
-The `nvim` configuration is built on [lazy.nvim](https://github.com/folke/lazy.nvim). Each plugin lives in its own file under `~/.config/nvim/lua/plugins/`.
+Press `Space` and pause for the key guide. Try `Space f f` to open a file, `Space b` to browse the tree or `Space w -` to split the window.
 
-```
-~/.config/nvim/
-├── init.lua                   # entry point: options → keymaps → lazy
-└── lua/
-    ├── config/
-    │   ├── options.lua        # vim options
-    │   ├── keymaps.lua        # Colemak remappings (pure Lua)
-    │   └── lazy.lua           # lazy.nvim bootstrap
-    └── plugins/
-        ├── telescope.lua
-        ├── treesitter.lua        # includes textobjects
-        ├── mason.lua
-        ├── conform.lua
-        ├── harpoon.lua
-        ├── pitwall.lua           # agent lanes from tmux (plugin in the pitwall repo)
-        ├── neo-tree.lua
-        ├── autopairs.lua
-        ├── surround.lua
-        ├── grug-far.lua
-        ├── claudecode.lua
-        ├── codediff.lua
-        ├── lsp.lua
-        ├── blink.lua
-        ├── lualine.lua
-        ├── gitsigns.lua
-        ├── trouble.lua
-        ├── dap.lua               # debugging (nvim-dap + dap-ui)
-        ├── lint.lua              # linters (nvim-lint: eslint_d/ruff/…)
-        ├── autotag.lua           # auto-close JSX/HTML tags
-        ├── refactoring.lua       # extract/inline refactors
-        ├── aerial.lua            # symbols outline + breadcrumbs
-        ├── ts-error.lua          # readable TypeScript errors
-        ├── ui.lua                # dressing + fidget (LSP UX)
-        ├── octo.lua              # GitHub PRs / issues
-        ├── lazygit.lua           # lazygit TUI client
-        ├── neotest.lua           # test runner
-        ├── multicursor.lua       # multiple cursors
-        ├── colorizer.lua         # inline colour swatches
-        ├── todo-comments.lua     # TODO/FIXME highlighting
-        └── indent.lua            # indent guides
-```
+[init.lua](init.lua) sets the leaders before loading [options](lua/config/options.lua), [keymaps](lua/config/keymaps.lua), [GWM](lua/config/gwm.lua) and [lazy.nvim](lua/config/lazy.lua). Plugin files live in [editing](lua/plugins/editing/), [Git](lua/plugins/git/), [language tools](lua/plugins/language/) and the [main plugin folder](lua/plugins/).
 
-### How to run it?
+## Colemak key map
 
-```bash
-$ git clone https://github.com/mateonunez/dotfiles ~/.somewhere
-$ ln -s ~/.somewhere/.config/nvim ~/.config/nvim
-```
+Use `h n e i` for left, down, up and right. These mappings apply in normal, visual and operator-pending modes. Insert mode keeps the letters you type.
 
-> Please backup your `~/.config/nvim` directory before running the previous command.
+| Colemak | Vim action |
+| --- | --- |
+| `d` | `g` (command prefix) |
+| `e` | `k` (up) |
+| `f` | `e` (word end) |
+| `g` | `t` (until character) |
+| `i` | `l` (right) |
+| `j` | `y` (yank) |
+| `k` | `n` (next search match) |
+| `l` | `u` (undo) |
+| `n` | `j` (down) |
+| `o` | `p` (paste) |
+| `p` | `r` (replace character) |
+| `r` | `s` (substitute) |
+| `s` | `d` (delete) |
+| `t` | `f` (find character) |
+| `u` | `i` (insert) |
+| `y` | `o` (open line) |
 
-On first launch lazy.nvim will automatically install all plugins.
+Shift gives the uppercase Vim command. In normal and visual modes, `Y` and `D` use the system clipboard instead.
 
----
-
-### Colemak key map
-
-Remappings live in `lua/config/keymaps.lua`. They apply to normal, visual, and operator-pending modes — **not** insert mode (Ctrl combos in insert mode are unaffected).
-
-**Navigation — the core four (`hnei` replaces `hjkl`):**
-
-| Physical key (Colemak) | Vim action |
-|:----------------------:|:----------:|
-| `h` | left (unchanged) |
-| `n` | down (`j`) |
-| `e` | up (`k`) |
-| `i` | right (`l`) |
-
-**Full translation table:**
-
-| Colemak | QWERTY action      | Colemak | QWERTY action      |
-|:-------:|:------------------:|:-------:|:------------------:|
-| `d`     | `g`                | `D`     | `G`                |
-| `e`     | `k` (up)           | `E`     | `K`                |
-| `f`     | `e` (word end)     | `F`     | `E`                |
-| `g`     | `t` (til char)     | `G`     | `T`                |
-| `i`     | `l` (right)        | `I`     | `L`                |
-| `j`     | `y` (yank)         | `J`     | `Y`                |
-| `k`     | `n` (next search)  | `K`     | `N`                |
-| `l`     | `u` (undo)         | `L`     | `U`                |
-| `n`     | `j` (down)         | `N`     | `J`                |
-| `o`     | `p` (paste)        | `O`     | `P`                |
-| `p`     | `r` (replace)      | `P`     | `R`                |
-| `r`     | `s` (substitute)   | `R`     | `S`                |
-| `s`     | `d` (delete)       | `S`     | `D`                |
-| `t`     | `f` (find char)    | `T`     | `F`                |
-| `u`     | `i` (insert)       | `U`     | `I`                |
-| `y`     | `o` (open line)    | `Y`     | `O`                |
-
-**Compound remaps:**
+**Compound remaps**
 
 | Colemak | QWERTY action       |
 |:-------:|:-------------------:|
 | `dd`    | `gg` (go to top)    |
 | `df`    | `ge`                |
+| `dF`    | `gE`                |
 | `jj`    | `yy` (yank line)    |
-| `gg`    | `tt`                |
+| `jf` / `jF` | `yf` / `yF` |
+| `gg` / `gG` | `tt` / `tT` |
 
-**Clipboard (`Y`/`D` are always system clipboard):**
+**System clipboard**
 
 | Key   | Action                          |
 |:-----:|---------------------------------|
@@ -111,17 +51,11 @@ Remappings live in `lua/config/keymaps.lua`. They apply to normal, visual, and o
 | `D`   | Cut to system clipboard         |
 | `dD`  | Cut whole line to clipboard     |
 
-> **Safe keys for leader bindings** — these are not remapped and can be used freely after `<Space>`: `a b c h m q v w x z`
-
----
-
 ### `<leader>` = `Space`
 
-> **Colemak note on keymaps:** All remappings use `noremap` — they are **non-recursive**. Pressing physical `f` sends `e` (word-end), not `e→k`. Each key maps directly to its QWERTY target with no chaining.
+Type each shortcut as printed. A single `f` moves to the end of a word. After `Space`, the two letters in `ff` are literal. The same rule applies to `Space g p` for pull requests and `Space r r` for the nearest test.
 
----
-
-### Exploring plugins and keymaps
+## Exploring plugins and keymaps
 
 **Built-in commands (no extra plugin needed):**
 
@@ -156,37 +90,28 @@ Groups shown in the popup:
 
 ---
 
-### Full keymap cheatsheet
+## Shortcuts
 
 > **`]` / `[` navigation at a glance:**
 > `]h`/`[h` = git hunk · `]x`/`[x` = diagnostic (LSP buf) or conflict (diff buf) · `]e`/`[e` = function · `]c`/`[c` = class · `]v`/`[v` = diff hunk · `]m`/`[m` = harpoon · `]f`/`[f` = file (codediff)
 
-#### File explorer — Neo-tree
-| Key | Action |
-|-----|--------|
-| `<leader>b` | Toggle Neo-tree |
+### Windows and tabs
 
-#### Windows & tabs
+**Windows**
 
-> **Why `<leader>w`, not `Ctrl`?** `<C-h>`/`<C-n>`/`<C-e>` would shadow native normal-mode commands — `<C-e>` (scroll down) especially. And Apple Terminal can't send `<C-i>` distinctly from `<Tab>` for "right". So all window nav lives under `<leader>w` (sequential keys, terminal-agnostic, no native conflicts), keeping `Ctrl` free for its built-ins.
-
-**Window management** — `<leader>w` (physical `hnei` for the four directions):
 | Key | Action |
 |-----|--------|
 | `<leader>wh` / `<leader>wn` / `<leader>we` / `<leader>wi` | Focus left / down / up / right |
-| `<leader>w-` | Split below (mirrors tmux `prefix -`) |
-| `<leader>w\` | Split right (mirrors tmux `prefix _`) |
+| `<leader>w-` | Horizontal split |
+| `<leader>w\` | Vertical split |
 | `<leader>wq` | Close window |
 | `<leader>wH` / `<leader>wO` | Resize **left** (wider) / **right** (narrower), one step |
 | `<leader>wI` / `<leader>wN` | Resize **up** (taller) / **bottom** (shorter), one step |
 | `<leader>wr` | **Resize submode** — then tap `h`←wider `o`→narrower `i`↑taller `n`↓shorter, `=` equalize; `q`/`<Esc>` exits |
 | `<leader>w=` | Equalize all windows |
 
-> **Resize cluster:** the keys form a direction pad — `H`←left, `O`→right, `I`↑up, `N`↓bottom — where **each key grows the pane toward its own direction** (pulls that wall outward). So on the right-docked Claude pane, `H` (pull the left wall left) widens it and `O` narrows it; `I` makes a pane taller, `N` shorter. This is independent of tmux's `prefix H/N/E/I`.
->
-> **Why a submode?** Each one-shot resize drops you back to normal mode, so you'd re-press the whole chord every step. `<leader>wr` enters a sticky mode (the Neovim equivalent of tmux's `-r` repeat): press `<leader>w` once, then tap the bare cluster keys to keep resizing — `hhhh` to widen, `iiii` to grow taller, etc. `getcharstr()` reads raw keys, so it matches the literal `h/o/n/i` the OS sends regardless of the noremap.
+**Tabs**
 
-**Tabs** — `<leader>t` (≈ tmux windows; built-in `gt`/`gT` are awkward under Colemak):
 | Key | Action |
 |-----|--------|
 | `<leader>tt` | New tab |
@@ -195,80 +120,7 @@ Groups shown in the popup:
 | `<leader>tx` | Close tab |
 | `<leader>tc` | **Tab submode** — then `h`/`i` switch prev/next, `H`/`I` move tab left/right; `q`/`<Esc>` exits |
 
-> Like `<leader>wr` for windows, `<leader>tc` is a sticky submode: press `<leader>t` once, then tap `i`/`i`/`i` to walk forward through tabs (or `h` back), and `H`/`I` to reorder the current tab — no re-pressing the chord.
-
-#### Telescope — find
-| Key | Action |
-|-----|--------|
-| `<leader>ff` | Find files |
-| `<leader>fg` | Live grep |
-| `<leader>fb` | Buffers |
-| `<leader>fh` | Help tags |
-| `<leader>fr` | Recent files |
-| `<leader>fc` | Commands |
-| `<leader>fd` | Diagnostics |
-
-#### Harpoon — bookmarks
-| Key | Action |
-|-----|--------|
-| `<leader>m` | Add current file |
-| `<leader>M` | Open quick menu |
-| `<leader>1`–`4` | Jump to slot 1–4 |
-| `]m` / `[m` | Next / prev file |
-
-#### LSP — code
-| Key | Action |
-|-----|--------|
-| `<leader>ch` | Hover docs |
-| `<leader>ca` | Code action |
-| `<leader>cw` | Rename symbol |
-| `<leader>cq` | Go to definition |
-| `<leader>cv` | References |
-| `<leader>cm` | Go to implementation |
-| `<leader>cx` | Diagnostics float |
-| `]x` / `[x` | Next / prev diagnostic |
-
-#### Conform — formatting
-| Key | Action |
-|-----|--------|
-| `<leader>z` | Format buffer manually |
-
-#### Gitsigns — hunks
-| Key | Action |
-|-----|--------|
-| `]h` / `[h` | Next / prev hunk |
-| `<leader>ha` | Stage hunk |
-| `<leader>hx` | Reset hunk |
-| `<leader>hA` | Stage buffer |
-| `<leader>hX` | Reset buffer |
-| `<leader>hv` | Preview hunk |
-| `<leader>hb` | Blame line |
-| `<leader>hq` | Hunks → quickfix |
-
-#### Trouble — diagnostics panel
-| Key | Action |
-|-----|--------|
-| `<leader>xx` | Workspace diagnostics |
-| `<leader>xb` | Buffer diagnostics |
-| `<leader>xq` | Quickfix list |
-| `<leader>xv` | LSP refs / definitions |
-
-#### Treesitter — selection
-| Key | Action |
-|-----|--------|
-| `<C-space>` | Expand selection |
-| `<bs>` | Shrink selection |
-
-#### Completion — blink.cmp (insert mode)
-| Key | Action |
-|-----|--------|
-| `<C-space>` | Trigger / toggle docs |
-| `<C-n>` / `<C-p>` | Next / prev item |
-| `<CR>` | Accept |
-| `<C-e>` | Hide menu |
-| `<Tab>` / `<S-Tab>` | Snippet forward / back |
-
----
+Use `Ctrl-g` to leave terminal input mode. The terminal program still receives `Esc`.
 
 ### Treesitter
 
@@ -299,7 +151,7 @@ Open the UI with `:Mason`. On first launch, the following tools are auto-install
 | `prettierd` | Formatter (CSS/HTML/YAML/Markdown/MDX) |
 | `eslint_d`, `ruff`, `shellcheck`, `markdownlint` | Linters (via nvim-lint) |
 
-The LSP set mirrors your VS Code extensions. Add more tools to the `ensure_installed` list in `lua/plugins/mason.lua`.
+Add more tools to the `ensure_installed` list in `lua/plugins/language/mason.lua`.
 
 ---
 
@@ -311,7 +163,7 @@ Formatting via [conform.nvim](https://github.com/stevearc/conform.nvim), mirrori
 |-----|--------|
 | `<leader>z` | Format buffer manually (`z` is not remapped in Colemak) |
 
-**Manual only** — there is no format-on-save (matches your VS Code `editor.formatOnSave: false`); run `<leader>z` to format. `:ConformInfo` shows the resolved formatters for the current buffer.
+`:ConformInfo` shows the resolved formatters for the current buffer.
 
 ---
 
@@ -376,7 +228,7 @@ Fuzzy finder — [telescope.nvim](https://github.com/nvim-telescope/telescope.nv
 |--------|--------|
 | `<leader>b` | Toggle Neo-tree |
 
-**Navigation** — the global Colemak noremap applies automatically:
+**Navigation**:
 
 | Physical key | Action |
 |:------------:|--------|
@@ -386,13 +238,13 @@ Fuzzy finder — [telescope.nvim](https://github.com/nvim-telescope/telescope.nv
 | `h` | Close / collapse node |
 | `q` | Close tree |
 
-> `d` (triggered by physical `s`) is disabled in Neo-tree to prevent accidental deletions. Use `<del>` to delete.
+> Use `<Del>` to delete a file. The default `d` action is disabled.
 
 ---
 
 ### LSP
 
-Config in `lua/plugins/lsp.lua`. Servers enabled: `lua_ls`, `ts_ls`, `rust_analyzer`, `pyright`, `tailwindcss`, `eslint`, `yamlls`, `taplo`, `cssls`, `html`, `marksman`, `dockerls`, `bashls`, `clangd` — mirroring your VS Code extensions. Edit the `vim.lsp.enable({…})` list to add more.
+Config in `lua/plugins/language/lsp.lua`. Servers enabled: `lua_ls`, `ts_ls`, `rust_analyzer`, `pyright`, `tailwindcss`, `eslint`, `yamlls`, `taplo`, `cssls`, `html`, `marksman`, `dockerls`, `bashls`, `clangd`. Edit the `vim.lsp.enable({…})` list to add more.
 
 **Inlay hints** (parameter names / inferred types, like VS Code) are enabled automatically for any server that supports them; toggle per-buffer with `<leader>ci`. Diagnostics show inline virtual text + signs.
 
@@ -507,11 +359,7 @@ Local git is split across **gitsigns** (hunks/blame, above), **codediff**
 
 - [`gwm`](https://github.com/kbrdn1/gwm-cli) — multi-repository worktree and coding-agent workspace. `:GwmWorkspace` opens a curated workspace in a native floating terminal; quitting `gwm` closes the float and restores editor focus. The `gwm-workspace` launcher must be on `PATH`.
 - [octo.nvim](https://github.com/pwntester/octo.nvim) — GitHub PRs / issues / reviews (your `vscode-pull-request-github`). Needs the authenticated `gh` CLI.
-- [lazygit.nvim](https://github.com/kdheepak/lazygit.nvim) — the `lazygit` TUI in a float for staging/commit/branch/rebase. As an external TUI it ignores Neovim's Colemak noremap, so navigation is set in lazygit's **own** config: [`.config/lazygit/config.yml`](../lazygit/config.yml) remaps it to `h`/`n`/`e`/`i` (and reassigns the `new`/`edit`/ignore actions those keys shadowed to `N`/`E`/`I`). **Needs `brew install lazygit`**, and the config symlinked into place:
-  ```bash
-  ln -sf ~/.dotfiles/.config/lazygit/config.yml \
-         ~/"Library/Application Support/lazygit/config.yml"
-  ```
+- [lazygit.nvim](https://github.com/kdheepak/lazygit.nvim) opens lazygit in a floating terminal. Follow the [setup instructions](../../README.md#worktrees) to link [its Colemak bindings](../lazygit/config.yml) in the directory reported by `lazygit --print-config-dir`.
 
 | Key | Action |
 |-----|--------|
@@ -521,13 +369,11 @@ Local git is split across **gitsigns** (hunks/blame, above), **codediff**
 | `<leader>gi` | GitHub: issue list |
 | `<leader>gv` | GitHub: review PR |
 
-> `<leader>g` is typed physical `Space`+`d` (Colemak `d→g`), same as `<leader>d` is `Space`+`s`.
-
 ---
 
 ### Testing — neotest
 
-[neotest](https://github.com/nvim-neotest/neotest) with jest / vitest / python adapters. `<leader>r` = run/test (typed `Space`+`p`).
+[neotest](https://github.com/nvim-neotest/neotest) with jest / vitest / python adapters. `<leader>r` = run/test.
 
 | Key | Action |
 |-----|--------|
@@ -571,7 +417,7 @@ Diagnostics and LSP results panel — [trouble.nvim](https://github.com/folke/tr
 
 ### Autopairs
 
-[nvim-autopairs](https://github.com/windwp/nvim-autopairs) — auto-closes `()`, `{}`, `[]`, `""`, etc. Treesitter-aware (won't pair inside strings/comments). Integrated with blink.cmp so `<CR>` acceptance doesn't leave a dangling bracket.
+[nvim-autopairs](https://github.com/windwp/nvim-autopairs) — auto-closes `()`, `{}`, `[]`, `""`, etc. Treesitter-aware (won't pair inside strings/comments). blink.cmp handles brackets on completion.
 
 | Key | Action |
 |-----|--------|
@@ -599,26 +445,20 @@ Default triggers (`ys`/`cs`/`ds`) all collide with Colemak remaps, so everything
 
 [nvim-treesitter-textobjects](https://github.com/nvim-treesitter/nvim-treesitter-textobjects) — select/jump by function, class, block.
 
-> **Colemak note:** the noremap applies in operator-pending mode too. Physical `i` sends `l`, physical `f` sends `e`. Keymaps are defined for what vim *receives*, not what you physically type.
+Use these literal sequences after an operator, for example `j a e` to yank a function.
 
-**Select** (use after `s` = delete, `j` = yank, `za` = surround, etc.):
-
-| Physical keys | Vim sees | Object |
-|:---:|:---:|---|
-| `a` + `f` | `ae` | outer function |
-| `i` + `f` | `le` | inner function |
-| `a` + `c` | `ac` | outer class |
-| `i` + `c` | `lc` | inner class |
-| `a` + `b` | `ab` | outer block |
-| `i` + `b` | `lb` | inner block |
-| `a` + `a` | `aa` | outer parameter |
-| `i` + `a` | `la` | inner parameter |
+| Object | Outer | Inner |
+| --- | --- | --- |
+| Function | `ae` | `le` |
+| Class | `ac` | `lc` |
+| Block | `ab` | `lb` |
+| Parameter | `aa` | `la` |
 
 **Jump to next/prev function or class:**
 
 | Key | Action |
 |-----|--------|
-| `]e` | Next function start (physical `]` + `f`) |
+| `]e` | Next function start |
 | `[e` | Prev function start |
 | `]c` | Next class start |
 | `[c` | Prev class start |

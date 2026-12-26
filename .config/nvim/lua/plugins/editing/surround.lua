@@ -1,22 +1,4 @@
--- nvim-surround default triggers (ys / cs / ds) all collide with Colemak:
---   ys → physical 'j' then 'r' (j→y, r→s) — confusing
---   ds → physical 's' then 'r' (s→d, r→s) — confusing
---   cs → 'c' is safe but 's' → physical 'r'
--- Remapped to 'z' prefix — 'z' is not remapped in Colemak.
---
--- Usage (physical keys):
---   za + motion + char  →  add surrounding    e.g. za + w + "  wraps word in quotes
---   zaa                 →  surround current line
---   zx + char           →  delete surrounding  e.g. zx + "
---   zc + old + new      →  change surrounding  e.g. zc + " + '
---   Z  (visual)         →  surround selection
---
--- As of nvim-surround v4, the `keymaps` setup option was removed. The plugin
--- now sets its default ys/cs/ds keymaps at load time and exposes <Plug>
--- mappings for custom bindings. We disable the defaults via the global flag
--- (must be set before the plugin's plugin/ file is sourced, hence `init`) and
--- bind our 'z'-prefix keys to the <Plug> mappings in `config`.
--- See `:h nvim-surround.migrating.v3_to_v4` and `:h nvim-surround.keymaps`.
+-- Disable the defaults before the plugin loads so the z mappings own surround actions.
 return {
   {
     "kylechui/nvim-surround",
@@ -32,7 +14,6 @@ return {
         vim.keymap.set(mode, lhs, plug, { remap = true, silent = true, desc = desc })
       end
 
-      -- physical 'z' prefix (unremapped in Colemak)
       map("n", "za",      "<Plug>(nvim-surround-normal)",          "Surround: add around motion")
       map("n", "zaa",     "<Plug>(nvim-surround-normal-cur)",      "Surround: add around current line")
       map("n", "zA",      "<Plug>(nvim-surround-normal-line)",     "Surround: add around motion (new lines)")
